@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Code - فحص الملفات المتقدم</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="logo.webp" alt="Prime Code Logo" class="logo">
+                <span class="nav-title">Prime Code</span>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link active">الرئيسية</a>
+                <a href="#scan" class="nav-link">فحص الملفات</a>
+                <a href="#results" class="nav-link">النتائج</a>
+                <a href="#about" class="nav-link">حولنا</a>
+                <a href="https://discord.gg/d-ie" target="_blank" class="nav-link discord-link">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+            </div>
+            <div class="mobile-menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <img src="Baneer.webp" alt="Prime Code Banner" class="hero-banner">
+            <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title">فحص الملفات المتقدم</h1>
+            <p class="hero-subtitle">تحليل دقيق وشامل للكشف عن الفيروسات والبرمجيات الخبيثة</p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">دقة الكشف</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">محرك فحص</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">خدمة مستمرة</div>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToScan()">
+                <i class="fas fa-shield-alt"></i>
+                ابدأ الفحص الآن
+            </button>
+        </div>
+    </section>
+
+    <!-- File Scanner Section -->
+    <section id="scan" class="scanner-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">فحص الملفات</h2>
+                <p class="section-subtitle">ارفع ملفك للحصول على تحليل شامل ودقيق</p>
+            </div>
+
+            <div class="scanner-container">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>اسحب وأفلت الملف هنا</h3>
+                    <p>أو انقر للاختيار من جهازك</p>
+                    <input type="file" id="fileInput" accept="*/*" hidden>
+                    <div class="file-info">
+                        <small>الحد الأقصى: 256 ميجابايت</small>
+                    </div>
+                </div>
+
+                <div class="scan-options">
+                    <h4>خيارات الفحص</h4>
+                    <div class="options-grid">
+                        <label class="option-item">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            فحص الفيروسات
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            فحص البرمجيات الخبيثة
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            فحص التروجان
+                        </label>
+                        <label class="option-item">
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                            فحص الجذور الخفية
+                        </label>
+                    </div>
+                </div>
+
+                <button class="scan-button" id="scanButton" disabled>
+                    <i class="fas fa-search"></i>
+                    بدء الفحص
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scanning Progress -->
+    <section id="scanning" class="scanning-section" style="display: none;">
+        <div class="container">
+            <div class="scanning-container">
+                <div class="scanning-animation">
+                    <div class="scanner-circle">
+                        <div class="scanner-progress">
+                            <svg class="progress-ring" width="120" height="120">
+                                <circle class="progress-ring-circle" cx="60" cy="60" r="54"></circle>
+                            </svg>
+                            <div class="progress-text">
+                                <span id="progressPercent">0</span>%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="scanning-title">جاري الفحص...</h3>
+                <p class="scanning-subtitle" id="scanningStatus">تحليل الملف باستخدام محركات متعددة</p>
+                <div class="scanning-engines">
+                    <div class="engine-item" id="engine1">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>التحليل الاستدلالي</span>
+                        <div class="engine-status">جاري الفحص...</div>
+                    </div>
+                    <div class="engine-item" id="engine2">
+                        <i class="fas fa-search"></i>
+                        <span>ClamAV</span>
+                        <div class="engine-status">في الانتظار...</div>
+                    </div>
+                    <div class="engine-item" id="engine3">
+                        <i class="fas fa-eye"></i>
+                        <span>VirusTotal</span>
+                        <div class="engine-status">في الانتظار...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="results-section" style="display: none;">
+        <div class="container">
+            <div class="results-container">
+                <div class="result-header">
+                    <div class="result-status" id="resultStatus">
+                        <i class="fas fa-check-circle"></i>
+                        <span>الملف آمن</span>
+                    </div>
+                    <div class="result-file-info">
+                        <h3 id="fileName">اسم الملف</h3>
+                        <div class="file-details">
+                            <span id="fileSize">حجم الملف</span>
+                            <span id="fileType">نوع الملف</span>
+                            <span id="scanTime">وقت الفحص</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card">
+                        <h4>نتائج الفحص</h4>
+                        <div class="scan-summary">
+                            <div class="summary-item">
+                                <span class="summary-label">محركات الفحص:</span>
+                                <span class="summary-value" id="enginesCount">45/45</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">التهديدات المكتشفة:</span>
+                                <span class="summary-value threat-count" id="threatsCount">0</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-label">مستوى الأمان:</span>
+                                <span class="summary-value safety-level" id="safetyLevel">عالي</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>تفاصيل التحليل</h4>
+                        <div class="analysis-details" id="analysisDetails">
+                            <div class="detail-item">
+                                <i class="fas fa-info-circle"></i>
+                                <span>تم فحص الملف بنجاح باستخدام أحدث قواعد البيانات</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h4>الإجراءات الموصى بها</h4>
+                        <div class="recommendations" id="recommendations">
+                            <div class="recommendation-item safe">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span>الملف آمن للاستخدام</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button class="action-button secondary" onclick="resetScanner()">
+                        <i class="fas fa-redo"></i>
+                        فحص ملف آخر
+                    </button>
+                    <button class="action-button primary" onclick="downloadCertificate()">
+                        <i class="fas fa-certificate"></i>
+                        تحميل الشهادة
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">مميزات الفحص</h2>
+                <p class="section-subtitle">تقنيات متقدمة لحماية شاملة</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-virus"></i>
+                    </div>
+                    <h3>فحص متعدد المحركات</h3>
+                    <p>استخدام أكثر من 50 محرك فحص مختلف للحصول على أقصى دقة في الكشف</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>تحليل سلوكي ذكي</h3>
+                    <p>تقنيات الذكاء الاصطناعي لتحليل سلوك الملفات والكشف عن التهديدات الجديدة</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>فحص سريع</h3>
+                    <p>نتائج دقيقة في ثوانٍ معدودة مع الحفاظ على أعلى مستويات الأمان</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>خصوصية مضمونة</h3>
+                    <p>حماية كاملة لخصوصيتك مع حذف تلقائي للملفات بعد الفحص</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>شهادة احترافية</h3>
+                    <p>احصل على شهادة فحص احترافية بصيغة صورة تحتوي على جميع تفاصيل الفحص</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-language"></i>
+                    </div>
+                    <h3>دعم اللغة العربية</h3>
+                    <p>واجهة مستخدم باللغة العربية مع تصميم متجاوب وسهل الاستخدام</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="logo.webp" alt="Prime Code Logo">
+                        <span>Prime Code</span>
+                    </div>
+                    <p>منصة متقدمة لفحص الملفات والحماية من التهديدات الرقمية</p>
+                </div>
+                <div class="footer-section">
+                    <h4>روابط مهمة</h4>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="#scan">فحص الملفات</a></li>
+                        <li><a href="#about">حولنا</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تواصل معنا</h4>
+                    <div class="social-links">
+                        <a href="https://discord.gg/d-ie" target="_blank" class="social-link">
+                            <i class="fab fa-discord"></i>
+                            Discord
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Prime Code. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Hidden Canvas for Certificate Generation -->
+    <canvas id="certificateCanvas" style="display: none;"></canvas>
+
+    <script src="certificate-generator.js"></script>
+</body>
+</html>
